@@ -1,0 +1,6 @@
+Model Comparison:
+--------------------------------------------------------------------------------
+Model               Inference Time R1Cs Generation TimeProving Time   Verification TimeConstraint OrigConstraint Opt Proof Size     
+--------------------------------------------------------------------------------
+ZK-MONet-Tiny       0.017s         0.006s         0.017s         N/A            840            108            0.19KB         
+--------------------------------------------------------------------------------

@@ -1,0 +1,7 @@
+torch>=1.8.0
+torchvision>=0.9.0
+numpy>=1.19.0
+matplotlib>=3.3.0
+pysnark>=0.3.0
+python-libsnark>=0.2.0
+tqdm>=4.60.0

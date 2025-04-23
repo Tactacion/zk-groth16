@@ -1,0 +1,40 @@
+{
+  "ZK-MONet-Tiny": {
+    "detailed": {
+      "inference_time": [
+        0.016791105270385742
+      ],
+      "r1cs_generation_time": [
+        0.0059316158294677734
+      ],
+      "constraint_orig": [
+        840
+      ],
+      "constraint_opt": [
+        108
+      ],
+      "variable_count": [
+        396
+      ],
+      "proving_time": [
+        0.017413854598999023
+      ],
+      "verification_time": [
+        null
+      ],
+      "proof_size": [
+        192
+      ]
+    },
+    "average": {
+      "inference_time": 0.016791105270385742,
+      "r1cs_generation_time": 0.0059316158294677734,
+      "constraint_orig": 840.0,
+      "constraint_opt": 108.0,
+      "variable_count": 396.0,
+      "proving_time": 0.017413854598999023,
+      "verification_time": null,
+      "proof_size": 192.0
+    }
+  }
+}

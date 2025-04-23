@@ -1,0 +1,17 @@
+Metadata-Version: 2.4
+Name: zk_monet
+Version: 0.1.0
+Summary: Implementation of ZK-MONet for polynomial neural networks with zero-knowledge proofs
+Author: Your Name
+Author-email: your.email@example.com
+Requires-Dist: torch>=1.8.0
+Requires-Dist: torchvision>=0.9.0
+Requires-Dist: numpy>=1.19.0
+Requires-Dist: matplotlib>=3.3.0
+Requires-Dist: pysnark>=0.3.0
+Requires-Dist: python-libsnark>=0.2.0
+Requires-Dist: tqdm>=4.60.0
+Dynamic: author
+Dynamic: author-email
+Dynamic: requires-dist
+Dynamic: summary
