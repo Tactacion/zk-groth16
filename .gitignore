@@ -1,0 +1,97 @@
+# .gitignore for Linear Algebra/Mathematics Project
+
+# LaTeX auxiliary files
+*.aux
+*.lof
+*.log
+*.lot
+*.fls
+*.out
+*.toc
+*.fmt
+*.fot
+*.cb
+*.cb2
+*.lb
+*.bbl
+*.bcf
+*.blg
+*-blx.aux
+*-blx.bib
+*.run.xml
+*.dvi
+*.xdv
+*-converted-to.*
+*.pdf
+!figures/*.pdf  # Keep PDF figures
+
+# LaTeX - Bibliography auxiliary files
+*.bbl
+*.bcf
+*.blg
+*-blx.aux
+*-blx.bib
+*.run.xml
+
+# LaTeX - Build tool auxiliary files
+*.fdb_latexmk
+*.synctex
+*.synctex(busy)
+*.synctex.gz
+*.synctex.gz(busy)
+*.pdfsync
+*.rubbercache
+rubber.cache
+
+# Editors & IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Build directories
+build/
+dist/
+out/
+
+# Python (if you're using Python scripts)
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+.ipynb_checkpoints
+
+# Large files exceeding GitHub's limit
+data/cifar-10-python.tar.gz
+venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.dylib
+# It's generally better to ignore the entire venv directory
+venv/
+
+# Specific to mathematics/linear algebra projects
+# Matlab/Octave files
+*.mat
+*.asv
+*.m~
+
+# R files
+.Rhistory
+.RData
+.Rproj.user/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Mathematica
+*.nb.md
+
+# Consider adding specific file patterns from your linear algebra course
+# For example, specific output formats or temporary files
