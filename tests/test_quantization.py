@@ -50,8 +50,6 @@ def test_integer_constant_tensor_reconstructs_exactly(quantization, value):
     assert torch.allclose(qp.dequantize(), torch.full((4,), value))
 
 
-@pytest.mark.xfail(strict=True, reason="BUG: constant tensors use scale=1.0, so non-integer "
-                   "constants are rounded to an integer (0.5 -> 0.0)")
 def test_fractional_constant_tensor_reconstructs_exactly(quantization):
     """A constant tensor carries no range information, but its single value
     should still be recoverable. Currently 0.5 dequantizes to 0.0."""
@@ -59,8 +57,6 @@ def test_fractional_constant_tensor_reconstructs_exactly(quantization):
     assert torch.allclose(qp.dequantize(), torch.full((4,), 0.5))
 
 
-@pytest.mark.xfail(strict=True, reason="BUG: constants outside [0, 255] are clamped "
-                   "(300.0 -> 255.0) because scale stays 1.0")
 def test_large_constant_tensor_reconstructs_exactly(quantization):
     qp = quantization.QuantizedParameter(torch.full((4,), 300.0), 8)
     assert torch.allclose(qp.dequantize(), torch.full((4,), 300.0))

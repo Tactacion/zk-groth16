@@ -12,7 +12,7 @@ class QuantizedParameter:
         min_val = tensor.min().item()
         max_val = tensor.max().item()
         # Scale and zero-point
-        scale = (max_val - min_val) / (qmax - qmin) if max_val != min_val else 1.0
+        scale = (max_val - min_val) / (qmax - qmin) if max_val != min_val else (abs(max_val) or 1.0)
         zero_point = int(round(qmin - min_val / scale))
         zero_point = max(qmin, min(qmax, zero_point))
         self.scale = scale
