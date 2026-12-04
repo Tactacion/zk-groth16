@@ -113,9 +113,6 @@ def test_chosen_width_keeps_accuracy_within_max_error(quantization, max_error):
             getattr(model, name).data.copy_(orig)
 
 
-@pytest.mark.xfail(strict=True, raises=AttributeError,
-                   reason="BUG: _set_param uses getattr(model, name), which fails for nested "
-                          "parameter names such as '0.weight' in nn.Sequential")
 def test_optimize_bit_width_supports_nested_modules(quantization):
     model = torch.nn.Sequential(torch.nn.Linear(4, 3))
     inputs = torch.randn(8, 4)

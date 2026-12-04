@@ -41,7 +41,7 @@ class QuantizedModel:
     def _set_param(self, name: str, tensor: torch.Tensor):
         # In-place swap on the original model
         with torch.no_grad():
-            getattr(self.model, name).data.copy_(tensor)
+            dict(self.model.named_parameters())[name].data.copy_(tensor)
 
     def optimize_bit_width(self, inputs: torch.Tensor, labels: torch.Tensor, max_error: float = 0.05):
         """
@@ -56,7 +56,7 @@ class QuantizedModel:
         for name, qp in self.quantized_params.items():
             lo, hi = 2, self.num_bits
             best = self.num_bits
-            orig_val = getattr(self.model, name).data.clone()
+            orig_val = dict(self.model.named_parameters())[name].data.clone()
             while lo <= hi:
                 mid = (lo + hi) // 2
                 test_qp = QuantizedParameter(orig_val, mid)
