@@ -111,7 +111,9 @@ def benchmark_model(model, dataset_loader,
             # capture verification time
             vt = None
             try:
-                log = open("pysnark_log").read()
+                # opt: read pysnark_log in a with-block - it is opened once per sample and was never closed explicitly
+                with open("pysnark_log") as log_file:
+                    log = log_file.read()
                 if "Verification time:" in log:
                     vt = float(log.split("Verification time:")[1].split()[0])
             except FileNotFoundError:
