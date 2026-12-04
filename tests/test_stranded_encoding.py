@@ -113,9 +113,6 @@ def test_safe_int_accepts_numpy_scalars(stranded):
     assert stranded.safe_int(np.array(5.0)) == 5
 
 
-@pytest.mark.xfail(strict=True, reason="BUG: None (and NaN) silently become 2**31 - 1: the "
-                   "numpy fallback turns None into NaN, and NaN passes the min/max clamp "
-                   "until min() returns the int32 maximum")
 @pytest.mark.parametrize("value", [None, float("nan")])
 def test_safe_int_rejects_non_numeric_input(stranded, value):
     """A missing or NaN coefficient should be an error, not the largest int32."""

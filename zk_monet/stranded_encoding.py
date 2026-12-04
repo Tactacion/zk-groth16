@@ -98,6 +98,8 @@ def safe_int(value):
         f = float(value)
     except:
         f = float(np.array(value, dtype=np.float64))
+    if np.isnan(f):
+        raise ValueError(f"cannot convert {value!r} to int")
     MIN_I, MAX_I = -2**31, 2**31 - 1
     clamped = max(MIN_I, min(MAX_I, f))
     return int(round(clamped))
